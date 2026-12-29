@@ -119,4 +119,6 @@ nexusstratum-playground/
 
 Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
 
+Third-party attribution for NexusStratum is in [NOTICE](NOTICE).
+
 Unless you state otherwise, any contribution you intentionally submit for inclusion in this project, as defined in the Apache-2.0 license, is dual licensed as above, without additional terms or conditions.
