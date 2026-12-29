@@ -114,3 +114,9 @@ nexusstratum-playground/
 ## CI/CD
 
 `.github/workflows/ci.yml` runs `scripts/validate.sh` on every push and pull request, and publishes the default branch to GitHub Pages. Enable it once under **Settings → Pages → Source: GitHub Actions**. The project folder must be the repository root.
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
+
+Unless you state otherwise, any contribution you intentionally submit for inclusion in this project, as defined in the Apache-2.0 license, is dual licensed as above, without additional terms or conditions.
