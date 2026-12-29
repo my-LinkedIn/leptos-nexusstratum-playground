@@ -1,0 +1,36 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@theme inline {
+  --color-muted: hsl(var(--stratum-color-muted));
+  --color-popover-foreground: hsl(var(--stratum-color-popover-fg));
+  --color-popover: hsl(var(--stratum-color-popover));
+  --color-background: hsl(var(--stratum-color-background));
+  --color-foreground: hsl(var(--stratum-color-foreground));
+  --color-card: hsl(var(--stratum-color-card));
+  --color-card-foreground: hsl(var(--stratum-color-card-fg));
+  --color-primary: hsl(var(--stratum-color-primary));
+  --color-primary-foreground: hsl(var(--stratum-color-primary-fg));
+  --color-secondary: hsl(var(--stratum-color-secondary));
+  --color-secondary-foreground: hsl(var(--stratum-color-secondary-fg));
+  --color-muted-foreground: hsl(var(--stratum-color-muted-fg));
+  --color-accent: hsl(var(--stratum-color-accent));
+  --color-accent-foreground: hsl(var(--stratum-color-accent-fg));
+  --color-destructive: hsl(var(--stratum-color-destructive));
+  --color-destructive-foreground: hsl(var(--stratum-color-destructive-fg));
+  --color-border: hsl(var(--stratum-color-border));
+  --color-input: hsl(var(--stratum-color-input));
+  --color-ring: hsl(var(--stratum-color-ring));
+}
+
+@custom-variant dark {
+  &:where([data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:where([data-theme="system"] *) { @slot; } }
+}
+
+/* Classes des composants NexusStratum. */
+@source inline("-m-[1px] [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180 a absolute active alertdialog align and animate-in animate-pulse animate-spin aria-label= aspect-square auto-focus bg-background bg-black/80 bg-blue-50 bg-border bg-card bg-destructive bg-green-50 bg-muted bg-popover bg-primary bg-primary/10 bg-secondary bg-transparent bg-yellow-50 body border border-0 border-2 border-b border-blue-500 border-border border-current border-destructive border-green-500 border-input border-primary border-t-transparent border-transparent border-yellow-500 bottom button c-tip catalog center checked class=separator></div> clip close. closed components. content controls cursor-pointer dark:bg-blue-950 dark:bg-green-950 dark:bg-yellow-950 dark:text-blue-100 dark:text-green-100 dark:text-yellow-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=active]:bg-background data-[state=active]:shadow data-[state=active]:text-foreground data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=closed]:animate-accordion-up data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-right-full data-[state=closed]:slide-out-to-top-[48%] data-[state=closed]:zoom-out-95 data-[state=open]:animate-accordion-down data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] data-[state=open]:slide-in-from-top-full data-[state=open]:zoom-in-95 data-[state=unchecked]:bg-input demo-card dialog disabled disabled:cursor-not-allowed disabled:opacity-50 disabled:pointer-events-none display div divide-border divide-y duration-200 end eyebrow fade-in-0 faq file:bg-transparent file:border-0 file:font-medium file:text-sm fixed flex flex-1 flex-col flex-col-reverse flex-row flex-wrap focus-trap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-ring focus:outline-none focus:ring-1 focus:ring-2 focus:ring-offset-2 focus:ring-ring font-bold font-extrabold font-light font-medium font-normal font-semibold for for= form gap-0 gap-1 gap-2 gap-4 gap-6 gap-8 grid group h-10 h-12 h-3 h-3.5 h-4 h-5 h-6 h-7 h-8 h-9 h-[1px] h-auto h-full h1 h2 h3 h4 h5 h6 heading hint hover:bg-accent hover:bg-destructive/80 hover:bg-destructive/90 hover:bg-primary/80 hover:bg-primary/90 hover:bg-secondary/80 hover:text-accent-foreground hover:underline href https://github.com/AutomataNexus/NexusStratum id id= inactive indeterminate inline-flex input inset-0 item items-baseline items-center items-end items-start items-stretch justify-around justify-between justify-center justify-end justify-evenly justify-start label lead leading-none left left-[50%] lg lg:text-5xl loading max-h-screen max-w-lg max-w-sm md md:max-w-[420px] min-h-[60px] modal mt-2 multiple name= none noopener noreferrer on:submit=|ev| one opacity-50 open open. or outline-none overflow-hidden p p-0 p-1 p-4 p-6 page page-heading parts peer peer-disabled:cursor-not-allowed peer-disabled:opacity-70 placeholder placeholder:text-muted-foreground pointer-events-auto pointer-events-none pointer-events:none polite portal portal-container pr-6 preview pt-0 px-10 px-2 px-2.5 px-3 px-4 px-5 px-8 py-0.5 py-1 py-1.5 py-2 py-4 readonly rel relative remaining required resize resize-none resize-x resize-y right ring-offset-background role= rounded-full rounded-lg rounded-md rounded-sm rounded-xl rows scroll-m-20 shadow shadow-lg shadow-md shadow-sm shrink-0 side single slide-in-from-bottom-2 slide-in-from-left-2 slide-in-from-right-2 slide-in-from-top-2 sm sm:bottom-0 sm:flex-col sm:right-0 sm:rounded-lg sm:top-auto space-x-2 space-y-1.5 space-y-2 space-y-6 span start state status stays switch-thumb target text text-2xl text-3xl text-4xl text-[0.8rem] text-base text-blue-900 text-card-foreground text-destructive text-destructive-foreground text-foreground text-green-900 text-lg text-muted-foreground text-popover-foreground text-primary text-primary-foreground text-secondary-foreground text-sm text-xl text-xs text-yellow-900 textarea tip title= to tooltip top top-0 top-[50%] tracking-tight transition-all transition-colors translate-x-[-50%] translate-y-[-50%] true type type= unchecked underline-offset-4 use value w-11 w-12 w-14 w-3 w-3.5 w-4 w-5 w-6 w-7 w-72 w-8 w-9 w-[1px] w-full whitespace-nowrap xl xs z-50 z-[100] zoom-in-95");
+
+/* Classes ajoutées par le catalogue. */
+@source inline("w-full max-w-sm h-6 w-48");

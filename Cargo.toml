@@ -1,0 +1,19 @@
+[package]
+name = "nexusstratum-playground"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89.0"
+publish = false
+
+[dependencies]
+leptos = { version = "=0.8.23", features = ["csr"] }
+
+stratum-leptos = { package = "nexus-stratum-leptos", version = "=0.1.0" }
+nexus-stratum-components = "=0.1.0"
+web-sys = { version = "0.3", features = ["Storage", "Window"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
