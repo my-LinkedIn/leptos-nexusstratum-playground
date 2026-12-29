@@ -9,6 +9,23 @@ pub enum DemoSection {
     Theme,
 }
 
+impl DemoSection {
+    /// Fragment d'URL de la page (`#catalog`).
+    pub fn slug(self) -> String {
+        format!("{self:?}").to_lowercase()
+    }
+
+    /// Page visée par `location.hash` ; la première si le fragment est inconnu.
+    pub fn from_hash(hash: &str) -> Self {
+        let slug = hash.trim_start_matches('#');
+        DEMOS
+            .iter()
+            .map(|demo| demo.section)
+            .find(|section| section.slug() == slug)
+            .unwrap_or(Self::Buttons)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct DemoDescriptor {
     pub section: DemoSection,
@@ -40,12 +57,12 @@ pub const DEMOS: &[DemoDescriptor] = &[
     DemoDescriptor {
         section: DemoSection::Forms,
         title: "Forms",
-        description: "Checkbox, select and suggestions",
+        description: "Native HTML version",
     },
     DemoDescriptor {
         section: DemoSection::Overlays,
         title: "Overlays",
-        description: "Popover, tooltip and toast",
+        description: "Leptos-only version",
     },
     DemoDescriptor {
         section: DemoSection::Theme,
@@ -67,6 +84,12 @@ mod tests {
                     .any(|other| other.section == demo.section)
             );
         }
+    }
+
+    #[test]
+    fn hash_selects_the_page() {
+        assert_eq!(DemoSection::from_hash("#catalog"), DemoSection::Catalog);
+        assert_eq!(DemoSection::from_hash("#nope"), DemoSection::Buttons);
     }
 
     #[test]

@@ -1,3 +1,4 @@
+use leptos::ev;
 use leptos::prelude::*;
 
 use stratum_leptos::{ButtonVariant, Size};
@@ -10,10 +11,12 @@ use crate::registry::{DEMOS, DemoSection};
 
 #[component]
 pub fn App() -> impl IntoView {
-    let (active, set_active) = signal(DemoSection::Buttons);
+    let current = || DemoSection::from_hash(&window().location().hash().unwrap_or_default());
+    let (active, set_active) = signal(current());
+    let navigation = window_event_listener(ev::hashchange, move |_| set_active.set(current()));
+    on_cleanup(move || navigation.remove());
 
     let (theme, set_theme) = crate::theme::persisted();
-    let (clicks, set_clicks) = signal(0_u32);
     let primary_button_class = crate::ui::button(ButtonVariant::Default, Size::Md);
 
     view! {
@@ -33,13 +36,10 @@ pub fn App() -> impl IntoView {
                 <div class="topbar-actions">
                     <span class="status-pill">"CSR demo"</span>
 
-                    <button
-                        type="button"
-                        class=primary_button_class
-                        on:click=move |_| set_clicks.update(|n| *n += 1)
-                    >
-                        {move || format!("NexusStratum Button · {}", clicks.get())}
-                    </button>
+                    <a class=primary_button_class
+                        href="https://github.com/my-LinkedIn/leptos-nexusstratum-playground">
+                        "GitHub"
+                    </a>
                 </div>
             </header>
 
@@ -55,24 +55,13 @@ pub fn App() -> impl IntoView {
                                 let section = demo.section;
 
                                 view! {
-                                    <button
-                                        type="button"
+                                    <a
+                                        href=format!("#{}", section.slug())
                                         class=move || {
-                                            if active.get() == section {
-                                                "nav-item active"
-                                            } else {
-                                                "nav-item"
-                                            }
+                                            if active.get() == section { "nav-item active" } else { "nav-item" }
                                         }
                                         aria-current=move || {
-                                            if active.get() == section {
-                                                "page"
-                                            } else {
-                                                "false"
-                                            }
-                                        }
-                                        on:click=move |_| {
-                                            set_active.set(section);
+                                            if active.get() == section { "page" } else { "false" }
                                         }
                                     >
                                         <span class="nav-item-title">
@@ -82,7 +71,7 @@ pub fn App() -> impl IntoView {
                                         <span class="nav-item-description">
                                             {demo.description}
                                         </span>
-                                    </button>
+                                    </a>
                                 }
                             }
                         />

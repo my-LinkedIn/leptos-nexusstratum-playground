@@ -7,7 +7,7 @@ pub fn ThemeDemo(theme: ReadSignal<String>, set_theme: WriteSignal<String>) -> i
             <div class="page-heading">
                 <p class="eyebrow">"FOUNDATIONS"</p>
                 <h1>"Theme preview"</h1>
-                <p class="lead">"Switch the playground's local CSS palette."</p>
+                <p class="lead">"Switch the NexusStratum color theme."</p>
             </div>
             <article class="demo-card">
                 <h2>"Appearance"</h2>

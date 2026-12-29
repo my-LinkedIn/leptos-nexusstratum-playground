@@ -1,7 +1,12 @@
 //! Tous les autres composants de NexusStratum. Le comportement vient du HTML natif et de Leptos :
 //! la bibliothèque ne fournit ici que des classes.
 
+use leptos::attr::custom::CustomAttribute;
+use leptos::ev;
 use leptos::prelude::*;
+use leptos::wasm_bindgen::JsCast;
+use leptos::web_sys;
+
 use stratum_components::{
     common::Size,
     data_display::{card::*, skeleton::*, spinner::*},
@@ -56,6 +61,26 @@ pub fn CatalogDemo() -> impl IntoView {
     let (on, set_on) = signal(false);
     let (popover, set_popover) = signal(false);
     let (toast, set_toast) = signal(None::<ToastVariant>);
+    let (tip_hidden, set_tip_hidden) = signal(false);
+    let popover_area = NodeRef::<leptos::html::Div>::new();
+    let escape = window_event_listener(ev::keydown, move |ev| {
+        if ev.key() == "Escape" {
+            set_popover.set(false);
+            set_tip_hidden.set(true);
+        }
+    });
+    let outside = window_event_listener(ev::pointerdown, move |ev| {
+        let target = ev.target().and_then(|t| t.dyn_into::<web_sys::Node>().ok());
+        if let Some(area) = popover_area.get_untracked()
+            && !area.contains(target.as_ref())
+        {
+            set_popover.set(false);
+        }
+    });
+    on_cleanup(move || {
+        escape.remove();
+        outside.remove();
+    });
     let label = s(FormLabel::classes(&Default::default()));
     let field = s(FormField::classes(&Default::default()));
     let separator = s(Separator::classes(&Default::default()));
@@ -70,17 +95,20 @@ pub fn CatalogDemo() -> impl IntoView {
             <Item title="Typography">
                 <div>
                     {[HeadingLevel::H1, HeadingLevel::H2, HeadingLevel::H3, HeadingLevel::H4, HeadingLevel::H5, HeadingLevel::H6]
-                        .map(|level| view! {
-                            <div class=Heading::classes(&HeadingProps { level, ..Default::default() })
-                                role="heading" attr:aria-level=HeadingLevel::aria_level(&level).to_string()>
-                                {format!("Heading {}", HeadingLevel::aria_level(&level))}
-                            </div>
+                        .map(|level| {
+                            let n = HeadingLevel::aria_level(&level);
+                            leptos::html::div()
+                                .class(Heading::classes(&HeadingProps { level, ..Default::default() }))
+                                .role("heading")
+                                .attr("aria-level", n.to_string())
+                                .child(format!("Heading {n}"))
                         })}
                     <p class=Text::classes(&TextProps { color: TextColor::Muted, ..Default::default() })>"Muted text"</p>
-                    {[LinkVariant::Default, LinkVariant::Muted, LinkVariant::Destructive].map(|variant| view! {
-                        <a href="https://github.com/AutomataNexus/NexusStratum" target="_blank" rel="noopener noreferrer"
-                            class=Link::classes(&LinkProps { variant, ..Default::default() })>"Repository "</a>
-                    })}
+                    {[(LinkVariant::Default, "Default link"), (LinkVariant::Muted, "Muted link"), (LinkVariant::Destructive, "Destructive link")]
+                        .map(|(variant, name)| view! {
+                            <a href="https://github.com/AutomataNexus/NexusStratum" target="_blank" rel="noopener noreferrer"
+                                class=Link::classes(&LinkProps { variant, ..Default::default() })>{name}</a>" "
+                        })}
                 </div>
             </Item>
             <Item title="Card parts">
@@ -154,13 +182,17 @@ pub fn CatalogDemo() -> impl IntoView {
                 <Modal title="Alert dialog" classes=AlertDialog::classes(&Default::default()) alert=true />
             </Item>
             <Item title="Popover and tooltip">
+                <div class="preview" node_ref=popover_area>
                 <button type="button" class=button(ButtonVariant::Secondary, Size::Md)
                     aria-expanded=move || popover.get().to_string()
                     on:click=move |_| set_popover.update(|v| *v = !*v)>"Popover"</button>
                 <Show when=move || popover.get()>
                     <div class=s(Popover::classes(&Default::default()))>"Popover content"</div>
                 </Show>
-                <span class="tip">
+                </div>
+                <span class="tip" data-hidden=move || tip_hidden.get().to_string()
+                    on:pointerenter=move |_| set_tip_hidden.set(false)
+                    on:focusin=move |_| set_tip_hidden.set(false)>
                     <button type="button" aria-describedby="c-tip" class=button(ButtonVariant::Ghost, Size::Md)>"Tooltip"</button>
                     <span id="c-tip" role="tooltip" class=Tooltip::classes(&Default::default())>"Helpful hint"</span>
                 </span>

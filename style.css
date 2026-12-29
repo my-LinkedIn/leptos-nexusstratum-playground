@@ -109,3 +109,21 @@ h1 { margin-bottom: 8px; font: 700 clamp(28px, 4vw, 38px) "Space Grotesk", sans-
 .tip [role="tooltip"] { position: absolute; bottom: 110%; left: 0; width: max-content; visibility: hidden; }
 .tip:hover [role="tooltip"], .tip:focus-within [role="tooltip"] { visibility: visible; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+
+.app-shell { --danger-text: #b91c1c; }
+.app-shell[data-theme="dark"] { --danger-text: #f87171; }
+@media (prefers-color-scheme: dark) { .app-shell[data-theme="system"] { --danger-text: #f87171; } }
+.app-shell .text-destructive { color: var(--danger-text); }
+.nav-item, .topbar-actions a { text-decoration: none; }
+details[name="faq"] > summary::after { content: "▾"; margin-left: auto; }
+details[name="faq"][open] > summary::after { content: "▴"; }
+.tip[data-hidden="true"] [role="tooltip"] { visibility: hidden; }
+#loading { padding: 2rem; text-align: center; }
+@media (max-width: 760px) {
+  .brand-subtitle, .sidebar-heading, .nav-item-description { display: none; }
+  .brand-title { font-size: 14px; }
+  .workspace { grid-template-rows: auto 1fr; min-width: 0; }
+  .sidebar { min-width: 0; padding: 8px; }
+  .sidebar nav { display: flex; overflow-x: auto; }
+  .nav-item { width: auto; flex: none; }
+}

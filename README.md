@@ -111,6 +111,10 @@ nexusstratum-playground/
 - Leptos: https://github.com/leptos-rs/leptos
 - Trunk: https://trunkrs.dev/
 
+## Navigation
+
+Each page has its own URL fragment, such as `#catalog`.
+
 ## CI/CD
 
 `.github/workflows/ci.yml` runs `scripts/validate.sh` on every push and pull request, and publishes the default branch to GitHub Pages. Enable it once under **Settings → Pages → Source: GitHub Actions**. The project folder must be the repository root.

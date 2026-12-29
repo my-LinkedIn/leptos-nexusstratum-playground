@@ -1,6 +1,7 @@
 //! Jetons de thème NexusStratum et choix persistant.
 
 use leptos::prelude::*;
+
 use stratum_leptos::Theme;
 
 const KEY: &str = "nexusstratum-theme";
@@ -12,7 +13,9 @@ pub fn css() -> String {
     let dark = theme.to_dark_css_variables();
     let forced = dark.replacen(".dark", ".app-shell[data-theme=\"dark\"]", 1);
     let system = dark.replacen(".dark", ".app-shell[data-theme=\"system\"]", 1);
-    format!("{light}{forced}@media (prefers-color-scheme: dark) {{\n{system}}}\n")
+    // Contrastes relevés au niveau WCAG AA sur les valeurs claires par défaut.
+    let contrast = ".app-shell { --stratum-color-destructive: 0 72% 45%; --stratum-color-muted-fg: 215.4 16.3% 42%; }\n";
+    format!("{light}{contrast}{forced}@media (prefers-color-scheme: dark) {{\n{system}}}\n")
 }
 
 fn parse(stored: Option<String>) -> String {
